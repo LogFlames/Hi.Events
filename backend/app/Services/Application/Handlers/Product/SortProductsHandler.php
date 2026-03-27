@@ -25,6 +25,8 @@ readonly class SortProductsHandler
             ->loadRelation(ProductDomainObject::class)
             ->findWhere(['event_id' => $eventId]);
 
+        $categories = $categories->reject(fn($category) => $category->getIsHidden());
+
         $existingCategoryIds = $categories->map(fn($category) => $category->getId())->toArray();
         $existingProductIds = $categories->flatMap(fn($category) => $category->products->map(fn($product) => $product->getId()))->toArray();
 
